@@ -1,0 +1,153 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Public+Sans:wght@400;500;600;700;800;900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #111813;
+  background-color: #f6f8f6;
+}
+
+body {
+  @apply font-display text-[#111813] min-h-screen;
+}
+
+.material-symbols-outlined {
+  font-variation-settings:
+    "FILL" 0,
+    "wght" 400,
+    "GRAD" 0,
+    "opsz" 24;
+}
+
+@keyframes scanLine {
+  0% {
+    top: 0;
+  }
+  100% {
+    top: 100%;
+  }
+}
+
+.scan-line {
+  position: absolute;
+  animation: scanLine 2.5s linear infinite alternate;
+  box-shadow: 0 0 10px #13ec49, 0 0 20px #13ec49;
+}
+
+.page-bg {
+  background-color: #f6f8f6;
+  background-image: url("/bg.svg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Robot character animations */
+@keyframes blink {
+  0%, 90%, 100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+.animate-blink {
+  animation: blink 3s ease-in-out infinite;
+}
+
+@keyframes talk {
+  0%, 100% {
+    height: 4px;
+  }
+  50% {
+    height: 12px;
+  }
+}
+
+.animate-talk {
+  animation: talk 0.3s ease-in-out infinite;
+}
+
+@keyframes pageFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: pageFadeUp 0.6s ease-out forwards;
+}
+
+.page-enter-slow {
+  animation: pageFadeUp 0.8s ease-out forwards;
+}
+
+.card-enter {
+  animation: cardFadeUp 0.5s ease-out forwards;
+}
+
+@keyframes cameraBlinkGreen {
+  0% {
+    border-color: rgba(16, 185, 129, 0.3); /* emerald-400 */
+  }
+  50% {
+    border-color: rgba(16, 185, 129, 1);
+  }
+  100% {
+    border-color: rgba(16, 185, 129, 0.3);
+  }
+}
+
+.camera-loading {
+  animation: cameraBlinkGreen 0.8s ease-in-out infinite;
+}
+
+@keyframes selectPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+.selected-pop {
+  animation: selectPop 180ms ease-out;
+}
+
+.fade-bg {
+  transition: background-color 220ms ease, border-color 220ms ease;
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  opacity: 0;
+  animation: fadeInUp 0.4s ease-out forwards;
+}
